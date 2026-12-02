@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حجز موعد الحلاقة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">✂</div>
+        <div>
+          <h1 id="shopName">صالون النخبة للحلاقة</h1>
+          <p id="shopSubtitle"></p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="langBtn" class="btn btn-sm" type="button">English</button>
+        <a href="/admin" id="adminLink" class="btn btn-sm">لوحة الحلاق</a>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button id="tabBookBtn" class="tab-btn active" type="button"></button>
+      <button id="tabManageBtn" class="tab-btn" type="button"></button>
+    </div>
+
+    <!-- Book Appointment Flow -->
+    <main id="bookView">
+      <div id="bookingFormFlow">
+        <!-- Step 1: Service -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <span class="step-badge">1</span>
+              <span id="step1Title"></span>
+            </h2>
+          </div>
+          <div id="servicesGrid" class="services-grid"></div>
+        </section>
+
+        <!-- Step 2: Date -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <span class="step-badge">2</span>
+              <span id="step2Title"></span>
+            </h2>
+            <input id="dateInput" class="input" type="date" style="width: auto;" />
+          </div>
+          <div id="dateStrip" class="date-strip"></div>
+        </section>
+
+        <!-- Step 3: Available Slots -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <span class="step-badge">3</span>
+              <span id="step3Title"></span>
+            </h2>
+            <label class="toggle-label">
+              <input id="showUnavailableChk" type="checkbox" />
+              <span id="showUnavailableLabel"></span>
+            </label>
+          </div>
+          <div id="slotsContainer"></div>
+        </section>
+
+        <!-- Step 4: Details & Confirm -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <span class="step-badge">4</span>
+              <span id="step4Title"></span>
+            </h2>
+          </div>
+
+          <div id="bookingError" class="alert alert-error hidden"></div>
+
+          <form id="bookingForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="customerName" id="lblCustomerName"></label>
+                <input id="customerName" class="input" type="text" required minlength="2" />
+              </div>
+              <div class="field">
+                <label for="customerPhone" id="lblCustomerPhone"></label>
+                <input id="customerPhone" class="input" type="tel" required minlength="6" dir="ltr" />
+              </div>
+              <div class="field">
+                <label for="customerNotes" id="lblNotes"></label>
+                <input id="customerNotes" class="input" type="text" maxlength="300" />
+              </div>
+            </div>
+
+            <div id="bookingSummaryBox" class="summary-box hidden"></div>
+
+            <div style="margin-top: 18px;">
+              <button id="confirmBtn" class="btn btn-primary" type="submit" style="width: 100%; padding: 13px;"></button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- Confirmation View -->
+      <section id="confirmationView" class="panel hidden">
+        <div style="text-align: center; padding: 12px 0;">
+          <div style="font-size: 46px; margin-bottom: 6px;">✅</div>
+          <h2 id="confirmedTitle" style="margin: 0 0 8px;"></h2>
+          <p id="confirmedCodeLabel" class="muted" style="margin: 0 0 10px;"></p>
+          <div style="display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;">
+            <span id="confirmedCode" class="code-pill"></span>
+            <button id="copyCodeBtn" class="btn btn-sm" type="button"></button>
+          </div>
+        </div>
+
+        <div id="confirmedDetails" class="summary-box"></div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; justify-content: center;">
+          <a id="whatsappConfirmLink" class="btn btn-whatsapp" target="_blank" rel="noopener"></a>
+          <button id="manageThisBtn" class="btn" type="button"></button>
+          <button id="bookAnotherBtn" class="btn btn-primary" type="button"></button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Manage Booking View -->
+    <main id="manageView" class="hidden">
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title" id="lookupTitle"></h2>
+        </div>
+        <p id="lookupHint" class="muted" style="margin-top: 0;"></p>
+        <form id="lookupForm" class="form-grid" style="align-items: end;">
+          <div class="field">
+            <label for="lookupCode" id="lblLookupCode"></label>
+            <input id="lookupCode" class="input" type="text" dir="ltr" />
+          </div>
+          <div class="field">
+            <label for="lookupPhone" id="lblLookupPhone"></label>
+            <input id="lookupPhone" class="input" type="tel" dir="ltr" />
+          </div>
+          <div class="field">
+            <button id="searchBtn" class="btn btn-primary" type="submit"></button>
+          </div>
+        </form>
+      </section>
+
+      <div id="manageAlert" class="alert hidden"></div>
+      <div id="manageResults" class="booking-list"></div>
+    </main>
+  </div>
+
+  <script src="/static/i18n.js"></script>
+  <script src="/static/customer.js"></script>
+</body>
+</html>

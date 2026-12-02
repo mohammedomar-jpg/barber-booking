@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة تحكم الحلاق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">💈</div>
+        <div>
+          <h1 id="adminHeaderTitle">لوحة تحكم الحلاق</h1>
+          <p id="adminShopSubtitle"></p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="langBtn" class="btn btn-sm" type="button">English</button>
+        <a href="/" id="customerLink" class="btn btn-sm">صفحة الزبائن</a>
+        <button id="logoutBtn" class="btn btn-danger btn-sm hidden" type="button"></button>
+      </div>
+    </header>
+
+    <!-- Login Card -->
+    <section id="loginPanel" class="panel" style="max-width: 440px; margin: 40px auto;">
+      <h2 id="loginTitle" style="margin-top: 0;"></h2>
+      <p id="pinHint" class="muted" style="font-size: 0.88rem;"></p>
+      <div id="loginError" class="alert alert-error hidden"></div>
+      <form id="loginForm">
+        <div class="field" style="margin-bottom: 14px;">
+          <label for="pinInput" id="lblPin"></label>
+          <input id="pinInput" class="input" type="password" inputmode="numeric" required dir="ltr" placeholder="1234" />
+        </div>
+        <button id="loginBtn" class="btn btn-primary" type="submit" style="width: 100%;"></button>
+      </form>
+    </section>
+
+    <!-- Dashboard -->
+    <main id="dashboard" class="hidden">
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="bookings" id="tabBookingsBtn" type="button"></button>
+        <button class="tab-btn" data-tab="walkin" id="tabWalkinBtn" type="button"></button>
+        <button class="tab-btn" data-tab="services" id="tabServicesBtn" type="button"></button>
+        <button class="tab-btn" data-tab="hours" id="tabHoursBtn" type="button"></button>
+        <button class="tab-btn" data-tab="settings" id="tabSettingsBtn" type="button"></button>
+      </div>
+
+      <div id="adminAlert" class="alert hidden"></div>
+
+      <!-- Bookings Tab -->
+      <section id="pane-bookings" class="panel">
+        <div class="panel-header">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-sm btn-primary" data-filter="today" id="fltToday" type="button"></button>
+            <button class="btn btn-sm" data-filter="upcoming" id="fltUpcoming" type="button"></button>
+            <button class="btn btn-sm" data-filter="all" id="fltAll" type="button"></button>
+            <input id="fltDateInput" class="input" type="date" style="width: auto; padding: 6px 10px;" />
+          </div>
+          <select id="fltStatusSelect" class="select" style="width: auto; padding: 7px 12px;">
+            <option value="all">All</option>
+            <option value="confirmed">confirmed</option>
+            <option value="completed">completed</option>
+            <option value="cancelled">cancelled</option>
+            <option value="no_show">no_show</option>
+          </select>
+        </div>
+        <div id="adminBookingsList" class="booking-list"></div>
+      </section>
+
+      <!-- Manual / Walk-in Booking Tab -->
+      <section id="pane-walkin" class="panel hidden">
+        <h2 id="walkinTitle" style="margin-top: 0;"></h2>
+        <form id="walkinForm">
+          <div class="form-grid" style="margin-bottom: 14px;">
+            <div class="field">
+              <label id="lblWalkinService"></label>
+              <select id="walkinService" class="select" required></select>
+            </div>
+            <div class="field">
+              <label id="lblWalkinDate"></label>
+              <input id="walkinDate" class="input" type="date" required />
+            </div>
+            <div class="field">
+              <label id="lblWalkinTime"></label>
+              <select id="walkinTime" class="select" required></select>
+            </div>
+            <div class="field">
+              <label id="lblWalkinName"></label>
+              <input id="walkinName" class="input" type="text" required />
+            </div>
+            <div class="field">
+              <label id="lblWalkinPhone"></label>
+              <input id="walkinPhone" class="input" type="tel" dir="ltr" />
+            </div>
+            <div class="field">
+              <label id="lblWalkinNotes"></label>
+              <input id="walkinNotes" class="input" type="text" />
+            </div>
+          </div>
+          <button id="walkinSubmitBtn" class="btn btn-primary" type="submit"></button>
+        </form>
+      </section>
+
+      <!-- Services Tab -->
+      <section id="pane-services" class="panel hidden">
+        <div class="panel-header">
+          <h2 id="servicesPaneTitle" style="margin: 0;"></h2>
+        </div>
+        <form id="serviceForm" class="summary-box" style="margin-top: 0; margin-bottom: 18px;">
+          <input id="svcId" type="hidden" />
+          <div class="form-grid">
+            <div class="field">
+              <label id="lblSvcNameAr"></label>
+              <input id="svcNameAr" class="input" type="text" required />
+            </div>
+            <div class="field">
+              <label id="lblSvcNameEn"></label>
+              <input id="svcNameEn" class="input" type="text" />
+            </div>
+            <div class="field">
+              <label id="lblSvcDuration"></label>
+              <input id="svcDuration" class="input" type="number" min="5" max="240" value="30" required />
+            </div>
+            <div class="field">
+              <label id="lblSvcPrice"></label>
+              <input id="svcPrice" class="input" type="number" min="0" step="any" value="10000" required />
+            </div>
+            <div class="field">
+              <label id="lblSvcDescAr"></label>
+              <input id="svcDescAr" class="input" type="text" />
+            </div>
+            <div class="field">
+              <label id="lblSvcDescEn"></label>
+              <input id="svcDescEn" class="input" type="text" />
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 12px;">
+            <label class="toggle-label">
+              <input id="svcActive" type="checkbox" checked />
+              <span id="lblSvcActive"></span>
+            </label>
+            <div style="display: flex; gap: 8px;">
+              <button id="svcCancelEditBtn" class="btn btn-sm hidden" type="button"></button>
+              <button id="svcSaveBtn" class="btn btn-primary btn-sm" type="submit"></button>
+            </div>
+          </div>
+        </form>
+        <div id="adminServicesList" class="booking-list"></div>
+      </section>
+
+      <!-- Working Hours & Blocks Tab -->
+      <section id="pane-hours" class="panel hidden">
+        <h2 id="hoursPaneTitle" style="margin-top: 0;"></h2>
+        <form id="hoursForm">
+          <div id="hoursRows"></div>
+          <div style="margin-top: 14px;">
+            <button id="saveHoursBtn" class="btn btn-primary" type="submit"></button>
+          </div>
+        </form>
+
+        <hr style="border: none; border-top: 1px solid var(--border); margin: 24px 0;" />
+
+        <h3 id="blocksPaneTitle"></h3>
+        <form id="blockForm" class="form-grid" style="align-items: end; margin-bottom: 14px;">
+          <div class="field">
+            <label id="lblBlockDate"></label>
+            <input id="blockDate" class="input" type="date" required />
+          </div>
+          <div class="field">
+            <label class="toggle-label" style="padding: 10px 0;">
+              <input id="blockAllDay" type="checkbox" checked />
+              <span id="lblBlockAllDay"></span>
+            </label>
+          </div>
+          <div class="field block-time-field hidden">
+            <label id="lblBlockStart"></label>
+            <input id="blockStart" class="input" type="time" value="16:00" />
+          </div>
+          <div class="field block-time-field hidden">
+            <label id="lblBlockEnd"></label>
+            <input id="blockEnd" class="input" type="time" value="19:00" />
+          </div>
+          <div class="field">
+            <label id="lblBlockReason"></label>
+            <input id="blockReason" class="input" type="text" />
+          </div>
+          <div class="field">
+            <button id="addBlockBtn" class="btn btn-primary" type="submit"></button>
+          </div>
+        </form>
+        <div id="blocksList" class="booking-list"></div>
+      </section>
+
+      <!-- Settings Tab -->
+      <section id="pane-settings" class="panel hidden">
+        <h2 id="settingsPaneTitle" style="margin-top: 0;"></h2>
+        <form id="settingsForm">
+          <div class="form-grid">
+            <div class="field">
+              <label id="lblShopNameAr"></label>
+              <input id="setShopNameAr" class="input" type="text" required />
+            </div>
+            <div class="field">
+              <label id="lblShopNameEn"></label>
+              <input id="setShopNameEn" class="input" type="text" required />
+            </div>
+            <div class="field">
+              <label id="lblBarberNameAr"></label>
+              <input id="setBarberNameAr" class="input" type="text" required />
+            </div>
+            <div class="field">
+              <label id="lblBarberNameEn"></label>
+              <input id="setBarberNameEn" class="input" type="text" required />
+            </div>
+            <div class="field">
+              <label id="lblBarberPhone"></label>
+              <input id="setBarberPhone" class="input" type="tel" dir="ltr" />
+            </div>
+            <div class="field">
+              <label id="lblCurrency"></label>
+              <input id="setCurrency" class="input" type="text" required />
+            </div>
+            <div class="field">
+              <label id="lblSlotStep"></label>
+              <select id="setSlotStep" class="select">
+                <option value="10">10</option>
+                <option value="15">15</option>
+                <option value="20">20</option>
+                <option value="30">30</option>
+                <option value="60">60</option>
+              </select>
+            </div>
+            <div class="field">
+              <label id="lblMaxDays"></label>
+              <input id="setMaxDays" class="input" type="number" min="1" max="60" required />
+            </div>
+            <div class="field">
+              <label id="lblNewPin"></label>
+              <input id="setAdminPin" class="input" type="text" minlength="4" dir="ltr" required />
+            </div>
+          </div>
+          <div style="margin-top: 16px;">
+            <button id="saveSettingsBtn" class="btn btn-primary" type="submit"></button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/i18n.js"></script>
+  <script src="/static/admin.js"></script>
+</body>
+</html>
